@@ -1,0 +1,49 @@
+# ── Sensitive files ──────────────────────────────────────────
+.env
+*.env
+
+# ── Database ─────────────────────────────────────────────────
+*.db
+*.sqlite
+
+# ── Uploads & Vector Store ───────────────────────────────────
+uploads/
+chroma_db/
+test_uploads/
+test_chroma_db/
+
+# ── Logs ─────────────────────────────────────────────────────
+logs/
+*.log
+
+# ── Python ───────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# ── Virtual Environments ─────────────────────────────────────
+venv/
+.venv/
+env/
+ENV/
+
+# ── Testing ──────────────────────────────────────────────────
+.pytest_cache/
+.coverage
+htmlcov/
+test_verifiable_rag.db
+
+# ── IDE ───────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ── OS ────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
