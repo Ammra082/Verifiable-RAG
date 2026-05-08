@@ -165,10 +165,15 @@ def render_app():
         # Upload
         st.markdown('<div class="sec">📄 Upload PDF</div>', unsafe_allow_html=True)
         uploaded = st.file_uploader("", type=["pdf"], label_visibility="collapsed")
-        if uploaded:
+        
+        # Prevent infinite upload loop by tracking the last processed file
+        if uploaded and st.session_state.get("last_uploaded_id") != uploaded.file_id:
             with st.spinner("Ingesting..."):
                 try:
                     r = client.upload_document(uploaded.read(), uploaded.name)
+                    # Mark as processed BEFORE rerun
+                    st.session_state["last_uploaded_id"] = uploaded.file_id
+                    
                     if r.get("status") == "indexed":
                         st.success("✅ Indexed! {} chunks, {} pages".format(
                             r.get("chunk_count", 0), r.get("page_count", 0)))

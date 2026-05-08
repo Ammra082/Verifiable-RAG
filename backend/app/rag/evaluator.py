@@ -43,9 +43,11 @@ Output ONLY a JSON object in this exact format (no other text):
 }
 
 Scoring guide:
-- 80-100 (High): Answer is well-grounded, all major claims appear in sources, strong citation coverage
-- 50-79 (Partial): Answer is partially supported but some claims are uncertain or sources are weak
-- 0-49 (Low): Answer is poorly supported, key claims missing from sources, or chunks are irrelevant
+- 80-100 (High): The generated answer correctly reflects the information in the source chunks. Minor rephrasing is acceptable as long as facts remain accurate.
+- 50-79 (Partial): The answer uses the sources but includes some assumptions not directly found in the chunks, or misses some key context.
+- 0-49 (Low): The answer directly contradicts the sources, hallucinates major facts completely absent from the chunks, or the chunks are entirely irrelevant.
+
+Note: Focus ONLY on factual alignment. If the answer accurately summarizes the chunks to answer the question, give it a High score (80-100).
 """
 
 
@@ -76,10 +78,10 @@ def evaluate_confidence(
             ),
         )
 
-    # Build context summary for evaluator (top 4 chunks to keep prompt manageable)
+    # Build context summary for evaluator (top 6 chunks to provide sufficient context)
     context_summary = "\n".join([
-        f"[Chunk {i+1} — {c.filename}, p.{c.page_number}]: {c.text[:300]}..."
-        for i, c in enumerate(chunks[:4])
+        f"[Chunk {i+1} — {c.filename}, p.{c.page_number}]: {c.text}"
+        for i, c in enumerate(chunks[:6])
     ])
 
     citations_summary = (
